@@ -36,6 +36,7 @@ func main() {
 	var abAPIExportName string
 	var secureMetrics bool
 	var concurrentReconciles int
+
 	flag.StringVar(&metricsAddr, "metrics-bind-address", ":8080", "The address the metric endpoint binds to.")
 	flag.BoolVar(&secureMetrics, "metrics-secure", true,
 		"If set, the metrics endpoint is served securely via HTTPS. Use --metrics-secure=false to use HTTP instead.")
