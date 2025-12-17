@@ -73,30 +73,22 @@ jobs:
       KIND_EXPERIMENTAL_PROVIDER: podman
       E2E_DEBUG_LOG_DIR: ${{ github.workspace }}/e2e-debug-logs
     steps:
-      - name: Free Disk Space (Ubuntu)
-        uses: jlumbroso/free-disk-space@main
-        with:
-          # this might remove tools that are actually needed,
-          # if set to "true" but frees about 6 GB
-          tool-cache: false
-
-          docker-images: false
 
       - name: Clone the code
         uses: actions/checkout@v6
         with:
           ref: "${{ github.event.pull_request.head.sha }}"
 
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v5.1.1
-        with:
-          role-to-assume: ${{ env.AWS_ROLE_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
-          role-duration-seconds: ${{ env.AWS_ROLE_DURATION }}
+      # - name: Configure AWS Credentials
+      #   uses: aws-actions/configure-aws-credentials@v5.1.1
+      #   with:
+      #     role-to-assume: ${{ env.AWS_ROLE_ARN }}
+      #     aws-region: ${{ env.AWS_REGION }}
+      #     role-duration-seconds: ${{ env.AWS_ROLE_DURATION }}
 
-      - name: Validate AWS Credentials
-        run: |
-          aws sts get-caller-identity
+      # - name: Validate AWS Credentials
+      #   run: |
+      #     aws sts get-caller-identity
 
       - name: Setup Go
         uses: actions/setup-go@v6
